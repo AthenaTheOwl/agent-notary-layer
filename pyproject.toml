@@ -23,6 +23,9 @@ dev = [
 [project.scripts]
 notary = "notary.cli:main"
 
+[dependency-groups]
+dev = ["notary[dev]"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/notary"]
 

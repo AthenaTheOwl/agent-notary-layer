@@ -7,8 +7,8 @@ model, alternatives considered, security considerations) lands in spec
 
 ## 1. Receipt object
 
-A receipt is a single JSON object with exactly the eight fields below,
-no more, no less. The schema in `spec/agent-receipt.schema.json` is
+A receipt MUST contain the eight fields below. A delegated receipt MAY also
+contain the `authorization` object defined in §4a. The schema in `spec/agent-receipt.schema.json` is
 normative; this section restates the field semantics for human readers.
 
 | field                    | type           | normative shape                                                |
@@ -23,8 +23,9 @@ normative; this section restates the field semantics for human readers.
 | `signature`              | string         | Base64 of the 64-byte ed25519 signature.                       |
 | `signature_algorithm`    | string         | Literal `"ed25519"`.                                           |
 
-The business action object itself is NOT part of the receipt. The chain
-proves consent without exposing payload.
+The business action object itself is NOT part of the receipt. The signature
+binds the sender to the recorded hash and intended receiver. Evidence of
+delivery, receiver assent, or execution must come from outside this format.
 
 ## 2. Canonicalization (signed bytes)
 
@@ -69,6 +70,10 @@ bundle, the authorizing receipt MUST be present and earlier in the chain,
 MUST have been issued by `delegator_identity`, and MUST have been issued
 to this receipt's `sender_identity`. Receipts without `authorization`
 verify exactly as in v0.1.
+
+This check establishes the signed relationship between the delegator and
+the later sender. Applications that enforce grant scope must separately
+resolve the action payload committed by the grant and evaluate its terms.
 
 ## 4b. Usage actions (v0.3)
 

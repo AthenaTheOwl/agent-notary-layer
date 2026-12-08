@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://notary.example/schema/agent-receipt/v0.1.json",
   "title": "Agent Receipt",
-  "description": "Tamper-evident, receiver-attested receipt for a cross-organization agent action. v0.1.",
+  "description": "A sender-signed record binding an action hash to an addressed receiver, with an optional delegation reference.",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -53,7 +53,7 @@ def verify_one(receipt: dict) -> tuple[bool, str]:
 st.set_page_config(page_title="agent-notary-layer -- receipt verifier", layout="wide")
 st.title("agent-notary-layer")
 st.caption(
-    "tamper-evident, receiver-attested receipts for cross-organization agent "
+    "tamper-evident, sender-signed receipts for cross-organization agent "
     "actions. paste or pick a receipt; the reference verifier checks the schema, "
     "resolves the signer key, and replays the ed25519 signature."
 )

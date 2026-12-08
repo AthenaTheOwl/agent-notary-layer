@@ -1,17 +1,17 @@
 # agent-notary-layer
 
 Flip one hex digit of the action hash and the ed25519 signature stops verifying.
-The receipt that proves one agent told another to commit a purchase order is eight
-fields of JSON and a signature, and it carries none of the business payload it
-attests. A regulator can replay it and learn that the action happened, in what order,
-without ever seeing what was bought.
+An agent signs a record naming a purchase order's hash and the intended recipient.
+An auditor with the sender's public key can check who signed that record and where
+it sits in a chain. Delivery and execution take separate evidence from the receiver.
 
 ## What it does
 
 When two organizations let their agents transact — a PO commit, a payment
 authorization, a contract redline accepted — something has to survive the dispute
-that comes later. The receiver attests it received the instruction. The hash chains
-to the prior receipt so the order can't be reshuffled. The signature breaks the
+that comes later. The sender signs the receiver's identity and the identifier of
+the previous receipt. The chain verifier follows those identifiers back to a single
+root and rejects forks. The signature breaks the
 moment a field is altered. A2A and Stripe's agent payment work defined the messages
 agents exchange and defined no schema for the receipt of having exchanged them. This
 is that receipt.
@@ -20,9 +20,9 @@ It's a schema-first repo. Three artifacts carry it: `spec/agent-receipt.schema.j
 is the receipt format; `src/notary/` is a reference verifier that checks a receipt
 against the schema and replays its signature; `conformance/` holds the positive and
 negative fixtures any third-party verifier has to reproduce to claim it conforms.
-The receipt holds receiver identity, sender identity, the action's canonical hash,
-the prior-receipt hash, a timestamp, and the signature — and nothing about the
-underlying deal. v0.1 is implemented and tested; the canonicalizer follows RFC 8785.
+The eight required fields include the action's canonical hash, both parties'
+identities and the predecessor's ULID. The business payload stays with the parties.
+Delegated hops can also carry a signed authorization reference.
 
 ## Try it
 
@@ -93,7 +93,7 @@ uv run notary verify-chain conformance/delegation/reject-wrong-grantee  # reject
 uv run notary verify-chain conformance/delegation/reject-missing-grant  # reject: delegation_missing (exit 11)
 ```
 
-In the second bundle, agent-2 cites a grant that was made to agent-1. The signatures are all valid. The authority is not. Receipts without `authorization` verify exactly as in v0.1. `scripts/make_delegation_fixtures.py` rebuilds the bundles from synthetic, name-derived seeds.
+In the second bundle, agent-2 cites a grant addressed to agent-1. Every signature verifies, and the bundle still fails. A matching sender and grantee establish the relationship. An application enforcing a purchase limit must also obtain the grant payload, check it against the signed hash, and compare its terms with the proposed purchase. The chain verifier has neither the payload nor that policy.
 
 ## Usage receipts
 
