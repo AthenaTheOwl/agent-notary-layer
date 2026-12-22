@@ -1,4 +1,4 @@
-# RFC-001 — agent-receipt format (v0.1 excerpt)
+# RFC-001: agent-receipt format (v0.1 excerpt)
 
 Status: draft. This is the v0.1 excerpt that ships alongside the schema
 and the reference verifier. The full prose RFC (motivation, threat

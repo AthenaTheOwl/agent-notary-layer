@@ -1,4 +1,4 @@
-# Requirements — 0002 Design (v0.1)
+# Requirements: 0002 Design (v0.1)
 
 Narrowed scope from spec 0001. v0.1 ships two artifacts: a JSON Schema
 for agent receipts and a reference verifier CLI with two commands

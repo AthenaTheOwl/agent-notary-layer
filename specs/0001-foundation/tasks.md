@@ -1,6 +1,6 @@
-# Tasks — 0001 Foundation
+# Tasks: 0001 Foundation
 
-## PR 1 — RFC skeleton + schema stub
+## PR 1: RFC skeleton + schema stub
 
 - [ ] Draft `spec/RFC-001-receipt-format.md` with sections: Abstract,
   Motivation, Terminology, Receipt Format, Signature Algorithm,
@@ -13,7 +13,7 @@
 - [ ] Add `scripts/validate_schemas.py`.
 - [ ] Add `Makefile` with `validate` target.
 
-## PR 2 — Reference verifier MVP
+## PR 2: Reference verifier MVP
 
 - [ ] Add `pyproject.toml` with `notary` console script.
 - [ ] Implement `notary verify` for a single receipt against a
@@ -24,7 +24,7 @@
   `expected.txt`.
 - [ ] Update `spec/traceability.csv` to cover every fixture.
 
-## PR 3 — Chain verification + traceability gate
+## PR 3: Chain verification + traceability gate
 
 - [ ] Implement `notary verify-chain`.
 - [ ] Add a three-receipt chained fixture.

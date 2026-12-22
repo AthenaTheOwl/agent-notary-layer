@@ -1,4 +1,4 @@
-# AGENTS.md — agent-notary-layer
+# AGENTS.md: agent-notary-layer
 
 Operating contract for AI agents working in this repo.
 
