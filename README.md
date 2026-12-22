@@ -7,8 +7,8 @@ it sits in a chain. Delivery and execution take separate evidence from the recei
 
 ## What it does
 
-When two organizations let their agents transact — a PO commit, a payment
-authorization, a contract redline accepted — something has to survive the dispute
+When two organizations let their agents transact (a PO commit, a payment
+authorization, a contract redline accepted), something has to survive the dispute
 that comes later. The sender signs the receiver's identity and the identifier of
 the previous receipt. The chain verifier follows those identifiers back to a single
 root and rejects forks. The signature breaks the
@@ -77,7 +77,7 @@ Run `uv run notary --help` for the full list: `verify`, `verify-chain`,
 `notary verify` resolves the signer's public key from `--keys-dir` (default
 `./keys`): one file per identity, named with the percent-encoded identity plus
 `.pub`, holding base64 of the 32-byte ed25519 public key. The committed `keys/`
-directory holds the synthetic demo keys for the conformance fixtures — not secret.
+directory holds the synthetic demo keys for the conformance fixtures, not secret.
 
 There is no `conformance` subcommand. The suite is just the fixtures under
 `conformance/`, which `notary show` walks and `tests/test_conformance.py` runs
@@ -126,7 +126,7 @@ uv run pytest -q
 conformance receipt or paste your own, verify it (schema, signer resolution,
 ed25519 signature), see the linear chain, and trip the live tamper check by flipping
 one hex digit of the action hash. It runs entirely off the committed fixtures and
-demo keys — no network, no secrets.
+demo keys (no network, no secrets).
 
 ```bash
 pip install -r requirements.txt
@@ -147,7 +147,7 @@ verifier establishes, and why a valid signature leaves factual support and
 current test applicability as separate review questions.
 
 - [procurement-negotiation-lab](https://github.com/AthenaTheOwl/procurement-negotiation-lab)
-  — the simulator where the PO commits and payment authorizations get made. This
+  is the simulator where the PO commits and payment authorizations get made. This
   layer is the receipt those commitments would leave behind.
 
 ## Layout

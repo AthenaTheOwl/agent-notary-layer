@@ -1,4 +1,4 @@
-# Acceptance — 0001 Foundation
+# Acceptance: 0001 Foundation
 
 ## What v0 done means
 
@@ -28,13 +28,13 @@ with `OK: traceability complete, conformance coverage complete.`
 
 ## Gates to pass
 
-- `python scripts/voice_lint.py spec/ docs/` — no banned terms.
-- `python scripts/validate_schemas.py` — schema parses.
-- `python scripts/check_traceability.py` — every RFC normative claim
+- `python scripts/voice_lint.py spec/ docs/`: no banned terms.
+- `python scripts/validate_schemas.py`: schema parses.
+- `python scripts/check_traceability.py`: every RFC normative claim
   references at least one schema constraint and one fixture.
-- `python scripts/check_conformance_coverage.py` — every MUST has at
+- `python scripts/check_conformance_coverage.py`: every MUST has at
   least one negative fixture.
-- `uv run pytest` — verifier verdicts match fixture expectations.
+- `uv run pytest`: verifier verdicts match fixture expectations.
 
 ## Out of scope for acceptance
 

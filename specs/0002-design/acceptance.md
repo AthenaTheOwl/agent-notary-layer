@@ -1,4 +1,4 @@
-# Acceptance — 0002 Design (v0.1)
+# Acceptance: 0002 Design (v0.1)
 
 ## What v0.1 done means
 
